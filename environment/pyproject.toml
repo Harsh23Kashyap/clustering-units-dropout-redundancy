@@ -1,0 +1,16 @@
+[project]
+name = "modularity-dropout-redundancy"
+version = "0.1.0"
+description = "Scaled reproduction and redundancy test for Lange, Rolnick and Kording (TMLR 2022), Figure 3"
+requires-python = "==3.12.*"
+dependencies = [
+    "torch==2.5.1",
+    "torchvision==0.20.1",
+    "numpy==1.26.4",
+    "scipy==1.13.1",
+    "tqdm==4.67.1",
+    "pytest==8.3.5",
+]
+
+[tool.uv]
+package = false

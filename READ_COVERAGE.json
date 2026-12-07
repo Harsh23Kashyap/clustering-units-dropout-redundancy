@@ -1,0 +1,139 @@
+{
+  "paper": {
+    "title": "Clustering units in neural networks: upstream vs downstream information",
+    "version": "arXiv 2203.11815v1 (22 Mar 2022); published in TMLR 2022 (OpenReview Euf7KofunK), TMLR version not read",
+    "url": "https://arxiv.org/pdf/2203.11815v1",
+    "pdf_sha256": "d72245fd4de73cee505109682e69f54415440d748be29299a2902d331ebe3852"
+  },
+  "depth": "express",
+  "sections_read": [
+    "Abstract",
+    "1 Introduction",
+    "2 Related Work (first part, p3)",
+    "3 Quantifying modularity by clustering similarity",
+    "3.1 Quantifying pairwise similarity of hidden units",
+    "3.2 Quantifying modularity by clustering",
+    "Table 1",
+    "4.1 Setup and initial hypotheses",
+    "4.2 How modularity depends on regularization",
+    "4.3 Comparing modules discovered by different similarity methods",
+    "5 Conclusions (includes the stated limitations)"
+  ],
+  "pages_total": 22,
+  "pages_read": 11,
+  "pages_skimmed": 11,
+  "pages_read_list": [
+    1,
+    2,
+    3,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+  ],
+  "pages_skimmed_list": [
+    4,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21,
+    22
+  ],
+  "figures_total": 9,
+  "figures_inspected": [
+    "Figure 3 (p10, rendered as an image and read; caption read)",
+    "Figure 4 (p11, rendered as an image and read; caption read)",
+    "Table 1 (p8, text extraction)",
+    "Figure 1 (p2, caption text only)",
+    "Figure 2 (p5, caption text only)"
+  ],
+  "code": {
+    "repo": "https://github.com/wrongu/modularity",
+    "commit": "6b23dd8d695c6d049c28fe1ccae7c264b189d262",
+    "license": "MIT",
+    "files_read": [
+      {
+        "path": "LICENSE",
+        "lines": 21
+      },
+      {
+        "path": "README.md",
+        "lines": 45
+      },
+      {
+        "path": "requirements.txt",
+        "lines": 8
+      },
+      {
+        "path": "train.py",
+        "lines": 90
+      },
+      {
+        "path": "models/mnist.py",
+        "lines": 35
+      },
+      {
+        "path": "train-grid.sh",
+        "lines": 91
+      },
+      {
+        "path": "eval.sh",
+        "lines": 52
+      },
+      {
+        "path": "associations.py",
+        "lines": 321
+      },
+      {
+        "path": "modularity.py",
+        "lines": 291
+      },
+      {
+        "path": "eval.py",
+        "lines": 302
+      },
+      {
+        "path": "models/lightning_wrapper.py",
+        "lines": 150
+      },
+      {
+        "path": "probability.py",
+        "lines": 41
+      },
+      {
+        "path": "util.py",
+        "lines": 18
+      }
+    ]
+  },
+  "excluded": [
+    {
+      "path": "models/cifar10.py",
+      "reason": "CIFAR-10 experiment is not the reproduced result"
+    },
+    {
+      "path": "analysis.py, plot_metrics.py, create_best_ckpt.py, generate_dummy_checkpoints.py, notebooks/analysis_sandbox.ipynb",
+      "reason": "not read at express depth"
+    },
+    {
+      "path": "Appendix A.1 algorithms and Supplementary Figures S1 to S5 (pp. 16 to 22)",
+      "reason": "skimmed (page headings only); nothing is claimed from them"
+    }
+  ],
+  "open_questions": [
+    "The TMLR camera-ready version was not read; numbers or figures may differ from arXiv v1.",
+    "The released train-grid.sh differs from Table 1: dropout 0.1 to 0.7 in steps of 0.1 (7 values) and 5 runs per setting, against linspace(0.05, 0.7, 14) and 9 runs in the paper.",
+    "Which Monte Carlo step count and target entropy produced Figure 3; eval_modularity defaults to mc_steps=5000 and the target entropy default of monte_carlo_modularity (0.15 in its signature).",
+    "MNIST license terms not checked.",
+    "Resolved at the design stage (2026-12-02): Lightning is replaced by a plain loop with the same settings (src/modlib.py); a 20-epoch cap was timed on the development slice at 66.8 to 73.6 s per network including scoring, and the cap was binding (no early stop in 4 of 4 trained networks)."
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "base": "/",
+  "readySelector": "#app[data-ready]",
+  "retrySelector": "#retry",
+  "errorSelector": "#error",
+  "storageKeys": ["clustering-units-bench"],
+  "steps": [
+    {"name": "pick a p 0.0 network", "actions": [{"select": ["#pick", "p0.0-run103"]}], "expect": [{"text": ["#ev-name", "dropout p 0.0, run 103, layer 1"]}]},
+    {"name": "switch to layer 2", "actions": [{"click": "[data-layer='2']"}], "expect": [{"text": ["#walk-caption", "layer 2"]}]},
+    {"name": "remove near-copies", "actions": [{"click": "[data-step='2']"}], "expect": [{"text": ["#walk-caption", "near-copies removed"]}]},
+    {"name": "compare with a p 0.5 network", "actions": [{"select": ["#compare", "p0.5-run104"]}], "expect": [{"text": ["#compare-sheet", "dropout p 0.5, run 104"]}]},
+    {"name": "open the saved layer", "actions": [{"click": "#open-saved"}], "expect": [{"text": ["#ev-name", "dropout p 0.5, run 100, layer 1"]}]},
+    {"name": "open methods", "actions": [{"click": "details summary"}], "expect": [{"visible": "details p"}]}
+  ],
+  "motion": {"reducedExpect": [{"hidden": "#play"}], "play": "#play", "pausedExpect": [{"text": ["#playstate", "paused"]}]},
+  "export": {"before": [{"select": ["#compare", "p0.0-run105"]}], "trigger": "#export", "checker": "python3 website/tools/check_export.py {file}"},
+  "colorSchemes": ["dark"],
+  "minTabStops": 8
+}

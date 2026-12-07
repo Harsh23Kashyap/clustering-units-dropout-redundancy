@@ -1,0 +1,21 @@
+{
+ "label": "protocol",
+ "sealed_at": "2026-12-02T09:12:08+0530",
+ "files": {
+  "PROTOCOL.md": "fdadd47320b1196db1f9df03c0d2fb57fe46b80e15fae8204bbb0a7d9ddb4796",
+  "environment/pyproject.toml": "c3a8c7931b22366cbb1898cfce9df1dfd2e3065c226451df899e9bcb1f61ee11",
+  "environment/uv.lock": "56660f33c19fba550c06872977730de667012ba3ad15540eb5b30fa0b14273b1",
+  "scripts/analyze_extension.py": "d723b36c92838aef5c107cf8517080f52d58fe7080e13373dd9da418071b9be8",
+  "scripts/run_extension.py": "cdb979016fe7916eb8127273b182c1603baed1ac9551a34aee0f9a14e09a0068",
+  "scripts/with_receipt.py": "36b3bda9aa6539d0eddc4bf6ee9e160c3fc2c515e99509d5d05490789cd98db6",
+  "src/cohort.py": "f2dfd4960bbf9e9428e65a1ef7520f6c3e050c380fe7925f156d6cdffcaf5eba",
+  "src/modlib.py": "f0c9ec82ce1d25fa062afef9318f712ecd47b54670380f930cd37913c9980264",
+  "src/pipeline.py": "15e5503de50734c6157955d3f5102123d211dd52a81bb5b91b019bebcc9375a5",
+  "src/third_party/modularity/LICENSE": "4c8625151ec13d0691e39398e2c0e1b9714b8cf4017e21efa86f8776a2b9dc86",
+  "src/third_party/modularity/associations.py": "fe8046a7436b34d0974d5985c85564f700b6734e28cec1814aae4a143574f4c4",
+  "src/third_party/modularity/mnist.py": "e03dda894e9b595f5522e75e42249596f5f6ea3f19ddcfe01a0ecc97d0269eae",
+  "src/third_party/modularity/modularity.py": "a44c0a4697ae9f6388c16b8c96ce7dd4bfc44f7e145f63147b9fcba232659118",
+  "src/third_party/modularity/probability.py": "c83961fe58bdbf4e8565293d7175d84543778661c3732603474261a326fe057a",
+  "tests/test_extension.py": "ac274a2ae1bb251593b812f7eda5afa15533e7ffd002ec6b81d8cf75d307c159"
+ }
+}

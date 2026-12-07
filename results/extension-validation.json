@@ -1,0 +1,305 @@
+{
+ "validator": "validate/recompute.py",
+ "label": "separately implemented local validation",
+ "inputs": {
+  "results/extension/trained-p0.0-run100.json": "9a9a5c2b91938ba40ca1b1dab63daca6afeb8998711b44f9666b5d05adaeeb0a",
+  "results/extension/trained-p0.0-run101.json": "cf42e6427c0af0c4ad6ef3f3e2703c2e4d746ae12bd334d9bca4aec867373430",
+  "results/extension/trained-p0.0-run102.json": "0a57db70bcbe1d0eb83fc7a4774d3f1895debb6706e5adeb543a04c276eb97e9",
+  "results/extension/trained-p0.0-run103.json": "11bd8c4de56f26de8a742d8ca2df669c557801feb9da207858e8ca47eae482a7",
+  "results/extension/trained-p0.0-run104.json": "6281603442ad909efd3f4fd482c1302d4cf4635421d12fb83e8e24ffdfb99fe1",
+  "results/extension/trained-p0.0-run105.json": "874b58559c29babbc0b8258fe54c36873e38e53663ff7f57d029613f149bfcc2",
+  "results/extension/trained-p0.0-run106.json": "acc389873afca7f9988150be84247a2ba26f4bd83df7f09a4e413b166ebfea75",
+  "results/extension/trained-p0.0-run107.json": "0829f41ef86cebb63afe0caa2bba0e5243d05c9664fa633450dc67ffda6667fb",
+  "results/extension/trained-p0.0-run108.json": "cb7a0ef7e03607cc2c1292872cdf6cc2fd092cc2801b6a05aff6cb4e82208f46",
+  "results/extension/trained-p0.5-run100.json": "2ee36db30bd3bc15eced8c2baa006809e0ff458944a46ab2604398eb8e1ef509",
+  "results/extension/trained-p0.5-run101.json": "d9d05a40726df5c2765c9da7696338befa36ea23a2ce94cfc1e7ef560300e6fb",
+  "results/extension/trained-p0.5-run102.json": "b1b0fdda8163726a14d0f2f2b416cd11ad3178f7f87b871affdc8f9f8713e4f4",
+  "results/extension/trained-p0.5-run103.json": "97cf80043d0f013eb6b73c3a51f9be0a8ec90e41ddede1bb3bc2017798006da6",
+  "results/extension/trained-p0.5-run104.json": "31d47e39be4116f5d59a951bc7f2c6b27fd2659999d11e76f6d5256b4a162f4a",
+  "results/extension/trained-p0.5-run105.json": "56caeef9a8fe66de81473ed11a74082780507ab316e0d5060fac2c8a4a24f15c",
+  "results/extension/trained-p0.5-run106.json": "c639b3b5e5c993434e1a74466adadc157b719e039882b780b4c62c41d3701574",
+  "results/extension/trained-p0.5-run107.json": "efe78f96fa6e52ae6cfc9cec5ed7df96ebd6d645071d8a1433e09d02d6012bd5",
+  "results/extension/trained-p0.5-run108.json": "3a643ed638db1ee6bfbe800301f6f098d4dfe65a7b733d962321e079b2d77bc6",
+  "results/extension/untrained-p0.0-run100.json": "a65795f17841ca59c267c4a237f0c5cecb396f3961cc1bda629239187b57fa15",
+  "results/extension/untrained-p0.0-run101.json": "5987f0624716fe24ae604ff51269db48080b1b4edf45fc91fe9ae0987630e679",
+  "results/extension/untrained-p0.0-run102.json": "d3f7921052aeaf8c65e190f0f0c058da2970d0823f7ab080bda7e69cc2a695d4",
+  "results/extension/progress.jsonl": "319998ad327c06c09876947f259e99cf77d6a0da2e38c990a22d9e90662a4a0c",
+  "results/amend-1/extension-analysis.json": "64a3ffa2798cd98224f3821c41fcaf7426553119f1f4289398d5e338b223680f",
+  "results/extension-analysis.json": "c04e86102260e9420ba7b1463b0f0fb2c6dffed5d8fe45bf40730df5e269c782"
+ },
+ "passed": true,
+ "checks": [
+  {
+   "name": "cohort identity: 18 trained (runs 100 to 108 at p 0.0 and 0.5) and 3 untrained files, no others",
+   "ok": true,
+   "detail": "21 files; missing []; extra []"
+  },
+  {
+   "name": "per-network identity, settings, split selection, live units, every Q, dedup groups and random draws",
+   "ok": true,
+   "detail": "798 Q values recomputed; 0 problems"
+  },
+  {
+   "name": "progress.jsonl rows equal the network files (test accuracy and q_full)",
+   "ok": true,
+   "detail": "21 rows for 21 files"
+  },
+  {
+   "name": "primary.tau equals the reported value",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "primary.margin equals the reported value",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "primary.n_trained equals the reported value",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "primary.n_excluded_low_accuracy equals the reported value",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "primary.n_excluded_nan equals the reported value",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "primary.n_per_arm equals the reported value",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "primary.per_network equals the reported value",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "primary.ordering_gap equals the reported value",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "primary.ordering_reproduced equals the reported value",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "primary.mechanism_check equals the reported value",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "primary.mechanism_holds equals the reported value",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "primary.primary_did equals the reported value",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "primary.did_share_of_gap equals the reported value",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "primary.decision equals the reported value",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "primary.untrained_q_full equals the reported value",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "sensitivity_tau.tau equals the reported value",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "sensitivity_tau.margin equals the reported value",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "sensitivity_tau.n_trained equals the reported value",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "sensitivity_tau.n_excluded_low_accuracy equals the reported value",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "sensitivity_tau.n_excluded_nan equals the reported value",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "sensitivity_tau.n_per_arm equals the reported value",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "sensitivity_tau.per_network equals the reported value",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "sensitivity_tau.ordering_gap equals the reported value",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "sensitivity_tau.ordering_reproduced equals the reported value",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "sensitivity_tau.mechanism_check equals the reported value",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "sensitivity_tau.mechanism_holds equals the reported value",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "sensitivity_tau.primary_did equals the reported value",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "sensitivity_tau.did_share_of_gap equals the reported value",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "sensitivity_tau.decision equals the reported value",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "sensitivity_tau.untrained_q_full equals the reported value",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "first analysis output matches the sha256 in AMENDMENT-1.md and is a byte prefix of the amended output",
+   "ok": true,
+   "detail": "5578 of 12330 bytes"
+  },
+  {
+   "name": "MNIST IDX files match the sha256 values in FEASIBILITY.md",
+   "ok": true,
+   "detail": "4 of 4 match"
+  }
+ ],
+ "corruption_tests": [
+  {
+   "name": "reorder: swap two network files across the dropout arms",
+   "rejected": true
+  },
+  {
+   "name": "reorder: reverse the unit order of one similarity matrix",
+   "rejected": true
+  },
+  {
+   "name": "score change: q_full of one layer raised by 0.002",
+   "rejected": true
+  },
+  {
+   "name": "score change: reported DiD raised by 0.001",
+   "rejected": true
+  },
+  {
+   "name": "membership change: one unit moved to another cluster in ids_full",
+   "rejected": true
+  },
+  {
+   "name": "membership change: one unit dropped from a near-duplicate keep set",
+   "rejected": true
+  },
+  {
+   "name": "membership change: one p 0.5 network removed from the cohort",
+   "rejected": true
+  },
+  {
+   "name": "label flip: dropout label of one p 0.5 network set to 0.0",
+   "rejected": true
+  },
+  {
+   "name": "label flip: one untrained network marked trained",
+   "rejected": true
+  },
+  {
+   "name": "label flip: reported decision changed to partial",
+   "rejected": true
+  }
+ ],
+ "recomputed": {
+  "primary": {
+   "did": 0.021435171469218202,
+   "did_ci95": [
+    0.01758711833942581,
+    0.025283224599010595
+   ],
+   "gap": 0.02816627422968547,
+   "gap_ci95": [
+    0.022876397586132014,
+    0.03345615087323893
+   ],
+   "did_share_of_gap": 0.7610226079041327,
+   "decision": "supports the redundancy reading",
+   "mechanism_diff": 0.3170810145222478,
+   "n_per_arm": {
+    "0.0": 9,
+    "0.5": 9
+   },
+   "excluded": [
+    0,
+    0
+   ]
+  },
+  "sensitivity_tau": {
+   "did": 0.024414795450866222,
+   "did_ci95": [
+    0.014018407045379289,
+    0.03481118385635316
+   ],
+   "gap": 0.02816627422968547,
+   "gap_ci95": [
+    0.022876397586132014,
+    0.03345615087323893
+   ],
+   "did_share_of_gap": 0.8668095486031508,
+   "decision": "supports the redundancy reading",
+   "mechanism_diff": 0.34051627251836986,
+   "n_per_arm": {
+    "0.0": 9,
+    "0.5": 9
+   },
+   "excluded": [
+    0,
+    0
+   ]
+  },
+  "primary_endpoint": 0.021435171469218202
+ },
+ "not_checked": [
+  "retraining",
+  "whether the Monte Carlo search found the global maximum of Q",
+  "the other 7 similarity measures",
+  "the 0.9/0.1 train and validation split itself (only that the restored epoch is the minimum recorded validation loss)"
+ ]
+}

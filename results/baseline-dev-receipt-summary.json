@@ -1,0 +1,15 @@
+{
+ "note": "Public summary of the gzip receipt kept in private/receipts/ (the receipt records absolute local paths).",
+ "receipt_sha256": "86859b3ba32f13e181415477dbcf4015db03a88f0fb9b1147ff42fc18b990d28",
+ "cmd": [
+  "environment/.venv/bin/python",
+  "scripts/baseline_dev.py",
+  "results/baseline-dev"
+ ],
+ "cwd": ".",
+ "returncode": 0,
+ "timed_out": false,
+ "seconds": 148.77,
+ "stdout": "trained-p0.5-run0.json 70.2 0.961899995803833 [0.1426, 0.1465]\ntrained-p0.0-run1.json 71.6 0.9725000262260437 [0.1115, 0.1411]\ntrained-p0.0-run0.json 73.6 0.9746999740600586 [0.116, 0.1206]\ntrained-p0.5-run1.json 66.8 0.9611999988555908 [0.1576, 0.1556]\nuntrained-p0.0-run0.json 72.1 0.1324000060558319 [0.0998, 0.1015]\nuntrained-p0.0-run1.json 72.2 0.1339000016450882 [0.0945, 0.1112]\n",
+ "stderr_bytes": 269715
+}

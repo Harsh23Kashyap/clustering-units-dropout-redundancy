@@ -1,0 +1,9 @@
+{
+ "slug": "clustering-units-dropout-redundancy",
+ "institution": "RIT",
+ "area": "neural network interpretability: modularity of hidden-unit similarity",
+ "accent": "#a41808",
+ "type_pairing": "Palatino headings / Helvetica Neue text and controls / Menlo figures and unit ids (system stacks)",
+ "archetype": "proof-sheet split: question, the paper's result and our finding beside one saved layer's twin-marked similarity matrix, then the paper half beside our half under setting-named headings, then a layer bench with network list, matrix, evidence sheet, compare picker and export around one dot chart of D per network, then closed disclosures",
+ "signature": "twin-marked similarity matrix: one hidden layer's 64 by 64 S-hat^cov matrix ordered by its Q* clusters, every pair above 0.8 marked in red pencil"
+}

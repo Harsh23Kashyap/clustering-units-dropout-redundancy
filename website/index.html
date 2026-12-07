@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <meta name="color-scheme" content="light dark">
+  <title>Near-copy units and the dropout rise in modularity</title>
+  <meta name="description" content="A deletion test of whether near-duplicate hidden units carry the rise in Q* that dropout causes in MNIST networks.">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="masthead">
+    <p class="kicker">A study of Lange, Rolnick and Kording, "Clustering units in neural networks: upstream vs downstream information"</p>
+  </header>
+  <main id="main">
+    <section class="lead" aria-labelledby="q">
+      <div class="lead-text">
+        <h1 id="q">Do near-copy units carry the dropout rise in modularity?</h1>
+        <p class="question">The paper clusters the hidden units of small MNIST networks by how alike they respond, and scores how cleanly they split into groups with Q*, a modularity score. Dropout raised Q*. The authors' reading is that dropout turns units into near-copies of each other. We tested that reading by deleting the near-copies.</p>
+
+        <h2>What the paper showed</h2>
+        <p>Across its 30 regularization settings, dropout raised Q* more than L2 or L1 did, most clearly on the covariance-type, input-side similarity measures. The near-copy explanation came from cluster counts that changed little; no run in the pages we read removes the copies to check it.</p>
+
+        <h2>Our test: 20-epoch networks, dropout 0.0 against 0.5</h2>
+        <p class="finding" data-claim="C2"><span class="figure">DiD 0.0214</span> Removing near-duplicate units lowered Q* more than size-matched random deletion, by DiD = 0.0214 more in p 0.5 than in p 0.0 networks (95% interval 0.0176 to 0.0253), which is 0.761 of the dropout gap. <span class="label">clean rerun</span></p>
+        <p data-claim="C1">In 9 of 9 trained networks per arm, dropout raised Q* by G = 0.0282 (95% interval 0.0229 to 0.0335), from a mean of 0.116 at p 0.0 to 0.144 at p 0.5. <span class="label">clean rerun</span></p>
+        <p data-claim="C4">Control, random deletion of the same number of units: mean D (random minus targeted deletion) was 0.0046 in p 0.0 networks and 0.0260 in p 0.5 networks. <span class="label">separately implemented local validation</span></p>
+        <p class="lead-action"><button id="open-saved" type="button">Open this layer in the bench</button></p>
+      </div>
+      <figure class="lead-figure">
+        <canvas id="hero-matrix" width="320" height="320" role="img" aria-label="Similarity matrix of the saved layer, loading"></canvas>
+        <figcaption id="hero-caption">Saved case: dropout p 0.5, run 100, hidden layer 1, units in Q* cluster order. Red cells are pairs with S-hat^cov above 0.8.</figcaption>
+      </figure>
+    </section>
+
+    <p id="status" role="status" aria-live="polite" aria-busy="true">Loading saved results</p>
+    <div id="error" class="error" hidden>
+      <p>The saved results could not be loaded, so the bench and the chart are empty. The text on this page does not depend on them. Check the connection and try again.</p>
+      <button id="retry" type="button">Retry</button>
+    </div>
+
+    <div class="halves">
+      <section aria-labelledby="paper-h">
+        <h2 id="paper-h">The paper: 8 similarity measures, training up to 500 epochs</h2>
+        <p>Networks are 784-64-64-10 fully connected classifiers on MNIST with dropout after each hidden layer. For each hidden layer the paper builds a unit-by-unit similarity matrix, either from inputs (how alike two units respond, or how alike their input gradients are) or from outputs (how alike their effects on the loss are). It treats the matrix as a weighted graph, searches for the cluster assignment with the highest Girvan and Newman modularity, and calls that score Q*. Untrained networks give the floor.</p>
+        <p>It trains each setting with early stopping, up to 500 epochs, and compares upstream and downstream clusterings.</p>
+      </section>
+      <section aria-labelledby="repro-h">
+        <h2 id="repro-h">Our reproduction: S-hat^cov only, capped at 20 epochs, 9 networks per arm</h2>
+        <p>We ran the authors' released model and clustering code (MIT license) with our own training loop, on one similarity measure, normalized covariance (S-hat^cov), at dropout 0.0 and 0.5.</p>
+        <p data-claim="C1">The paper's ordering held: in 9 of 9 trained networks per arm, dropout raised Q* by G = 0.0282 (95% interval 0.0229 to 0.0335), from a mean of 0.116 at p 0.0 to 0.144 at p 0.5. <span class="label">clean rerun</span></p>
+        <p data-claim="C7">Untrained reference networks (3 of 3) had Q* of 0.091, 0.101 and 0.096. <span class="label">actual local execution</span></p>
+        <p data-claim="C8">No network was excluded: 0 of 18 for accuracy under 0.8 and 0 of 18 for a NaN Q*. Test accuracy was 0.9719 to 0.9767 at p 0.0 and 0.9594 to 0.9627 at p 0.5. <span class="label">actual local execution</span></p>
+        <p class="limit" data-claim="C11">How close: training was capped at 20 epochs and all 18 trained networks used all 20, so the result covers capped training, not the paper's up to 500 epochs. We compare the direction of the effect, not its size. <span class="label">actual local execution</span></p>
+      </section>
+    </div>
+
+    <section aria-labelledby="ext-h" class="extension">
+      <h2 id="ext-h">Our extension: deleting near-copies at tau 0.8, 9 networks per arm</h2>
+      <p>For each layer we removed one unit from every group of units linked by S-hat^cov above tau = 0.8, kept the rest, and found Q* again. For the control we removed the same number of units at random, 8 times. D is Q* after random deletion minus Q* after the targeted deletion. If near-copies carry the dropout rise, D should be much larger in p 0.5 networks, and the difference in differences (DiD) should be a large share of the dropout gap G.</p>
+      <div class="stack-grid">
+        <p data-claim="C2">Removing near-duplicate units lowered Q* more than size-matched random deletion, by DiD = 0.0214 more in p 0.5 than in p 0.0 networks (95% interval 0.0176 to 0.0253), which is 0.761 of the dropout gap. <span class="label">clean rerun</span></p>
+        <p data-claim="C3">The registered decision is "supports the redundancy reading": the DiD interval lies above 0 and DiD is at least 0.5 of G. <span class="label">clean rerun</span></p>
+        <p data-claim="C5">The share of units with a near-copy (S-hat^cov above 0.8) was 0.119 at p 0.0 and 0.436 at p 0.5, a difference of 0.317 (95% interval 0.274 to 0.361). <span class="label">separately implemented local validation</span></p>
+      </div>
+      <h3>At tau 0.7</h3>
+      <p data-claim="C6">At tau = 0.7, DiD was 0.0244 (95% interval 0.0140 to 0.0348), 0.867 of G, with the same decision. <span class="label">clean rerun</span></p>
+      <h3>Limit: the two arms lose different numbers of units</h3>
+      <p class="limit">p 0.5 networks have far more near-copies (0.436 against 0.119 of units), so the targeted deletion removes more units there, and DiD mixes "dropout makes copies" with "deleting more units lowers Q* more". The p 0.0 arm controls for part of this (mean D there was 0.0046). A run that matches the number of deleted units across arms would answer it; it was not run.</p>
+    </section>
+
+    <section id="bench" aria-labelledby="bench-h" class="bench">
+      <h2 id="bench-h">Layer bench: one layer of one network, at tau 0.8</h2>
+      <p class="muted">Pick a network and a layer, walk through the deletion, compare with another network, and export the pair as a case card. Values come from the validated per-network files.</p>
+      <div id="app" hidden>
+        <div class="bench-controls">
+          <label for="pick">Network</label>
+          <select id="pick"></select>
+          <div class="seg" role="group" aria-label="Hidden layer">
+            <button type="button" data-layer="1" aria-pressed="true">Layer 1</button>
+            <button type="button" data-layer="2" aria-pressed="false">Layer 2</button>
+          </div>
+        </div>
+        <div class="bench-body">
+          <figure class="bench-figure">
+            <canvas id="bench-matrix" width="360" height="360" role="img" aria-label="Similarity matrix"></canvas>
+            <figcaption id="walk-caption"></figcaption>
+            <div class="walk" role="group" aria-label="Deletion walk">
+              <button type="button" data-step="0" aria-pressed="false">Full matrix</button>
+              <button type="button" data-step="1" aria-pressed="true">Near-copies marked</button>
+              <button type="button" data-step="2" aria-pressed="false">Near-copies removed</button>
+              <button type="button" id="play">Play</button>
+              <span id="playstate" class="muted">stopped</span>
+            </div>
+          </figure>
+          <div class="sheets">
+            <section aria-labelledby="ev-h" class="sheet">
+              <h3 id="ev-h">Evidence</h3>
+              <p id="ev-name" class="muted"></p>
+              <dl id="evidence" class="pair-list"></dl>
+            </section>
+            <section aria-labelledby="cmp-h" class="sheet">
+              <h3 id="cmp-h">Compare</h3>
+              <label for="compare">Network to compare</label>
+              <select id="compare"></select>
+              <dl id="compare-sheet" class="pair-list"></dl>
+            </section>
+            <p><button id="export" type="button">Export case card</button> <span id="export-status" class="muted" role="status"></span></p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section aria-labelledby="chart-h" class="chart">
+      <h2 id="chart-h">D per trained network at tau 0.8, 9 per arm</h2>
+      <div class="scroll-region" role="region" aria-label="Chart of D per network" tabindex="0">
+        <svg id="d-chart" viewBox="0 0 640 170" role="img" aria-labelledby="chart-desc"></svg>
+      </div>
+      <p id="chart-desc" data-claim="C4">Each dot is one network's D, averaged over its 2 hidden layers. Mean D (random minus targeted deletion) was 0.0046 in p 0.0 networks and 0.0260 in p 0.5 networks. The selected bench network is outlined.</p>
+    </section>
+
+    <section class="disclosures" aria-label="Details">
+      <details>
+        <summary>Methods</summary>
+        <p>Similarity: normalized covariance of unit responses over the 10,000 MNIST test images, from the authors' code. Clusters: the authors' spectral start and Monte Carlo search. Q* is averaged over the 2 hidden layers. The protocol, the cohort size and the decision rule were sealed before the run. The analysis script crashed on its last write (a numpy value passed to the JSON writer), so a sealed amendment wraps it without changing the computation; the crashed file is a byte-exact prefix of the amended output.</p>
+      </details>
+      <details>
+        <summary>Checks: independent recompute and clean rerun</summary>
+        <p data-claim="C9">An independent validator passed 35 of 35 checks and rejected 10 of 10 planted corruptions. <span class="label">separately implemented local validation</span></p>
+        <p data-claim="C10">A clean rerun on the same machine and locked environment gave 21 of 21 network files equal except timings. <span class="label">clean rerun</span></p>
+      </details>
+      <details>
+        <summary>Limits and unrun work</summary>
+        <p data-claim="C11">Training was capped at 20 epochs and all 18 trained networks used all 20, so the result covers capped training, not the paper's up to 500 epochs. <span class="label">actual local execution</span></p>
+        <p data-claim="C12">Training to 500 epochs, the 30-setting grid, the other 7 similarity measures and a rerun on another machine are unrun. <span class="label">unrun</span></p>
+        <p>One similarity measure, one L2 setting, one dataset and one architecture. We did not check whether the Monte Carlo search reached the global maximum.</p>
+      </details>
+      <details>
+        <summary>Sources and licenses</summary>
+        <ul>
+          <li>Paper: Richard D. Lange, David Rolnick and Konrad P. Kording, "Clustering units in neural networks: upstream vs downstream information", Transactions on Machine Learning Research, 2022. <a href="https://arxiv.org/abs/2203.11815">arXiv 2203.11815</a>.</li>
+          <li>Code: <a href="https://github.com/wrongu/modularity">github.com/wrongu/modularity</a> at commit 6b23dd8, MIT license; four files used unchanged.</li>
+          <li>Data: MNIST through torchvision. Its license terms were not checked.</li>
+          <li>Design review: Unslop by Damir Sokolovsky, CC BY 4.0.</li>
+        </ul>
+      </details>
+    </section>
+  </main>
+  <footer>
+    <p>Built by Harsh Kashyap.</p>
+    <p>An independent study of "Clustering units in neural networks: upstream vs downstream information"; not affiliated with or endorsed by its authors.</p>
+  </footer>
+  <script type="module" src="/src/main.ts"></script>
+</body>
+</html>

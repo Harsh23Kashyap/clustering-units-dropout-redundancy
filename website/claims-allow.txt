@@ -1,0 +1,15 @@
+# Structural numbers on the page, none of them a result
+# hidden layer labels and the count of hidden layers
+1
+2
+# the saved case's run number
+100
+# MNIST test set size used for the similarity matrices
+10000
+# random-deletion draws per layer and the paper's count of similarity measures
+8
+# paper year and arXiv id
+2022
+2203.11815
+# license version of the Unslop credit
+4.0
